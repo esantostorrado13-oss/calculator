@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "calculadora-universal",
+  "version-string": "1.0.0",
+  "description": "Calculadora científica universal simbólica y numérica en C++20",
+  "builtin-baseline": "b1b19307e2d2ec1ec5666e51c6e8b9a5b6c5b3f8",
+  "dependencies": [
+    "eigen3",
+    "boost-math",
+    "boost-multiprecision"
+  ]
+}
