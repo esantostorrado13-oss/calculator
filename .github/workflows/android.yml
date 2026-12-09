@@ -24,6 +24,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Configurar Python 3.12 para Qt
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Configurar Android SDK y NDK
         uses: android-actions/setup-android@v3
         with:
@@ -36,7 +41,8 @@ jobs:
           version: '6.7.2'
           host: 'linux'
           target: 'desktop'
-          arch: 'gcc_64'
+          arch: 'linux_gcc_64'
+          setup-python: 'false'
           dir: '${{ github.workspace }}/Qt-host'
 
       - name: Instalar Qt 6 Android (arm64-v8a)
@@ -44,9 +50,10 @@ jobs:
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.7.2'
-          host: 'linux'
+          host: 'all_os'
           target: 'android'
           arch: 'android_arm64_v8a'
+          setup-python: 'false'
           dir: '${{ github.workspace }}/Qt-android'
 
       - name: Instalar vcpkg y dependencias C++ (Eigen y Boost)
